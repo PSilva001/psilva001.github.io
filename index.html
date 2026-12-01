@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedro Silva — ITSM & Engenharia de Plataformas</title>
+  <meta name="description" content="Portfólio de Pedro Silva: ITSM, infraestrutura Docker pronta para produção e interfaces web limpas.">
+  <meta property="og:title" content="Pedro Silva — ITSM & Engenharia de Plataformas">
+  <meta property="og:description" content="Gestão de serviços de TI (ITSM), stacks Docker de alta concorrência e desenvolvimento web.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://psilva001.github.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090B'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2310B981'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Linha de progresso de scroll -->
+  <div id="scroll-progress" class="scroll-progress"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <a href="#" class="brand">
+          <span>Pedro Silva</span><span class="brand-dot">.</span>
+        </a>
+        <span class="status-pill">
+          <span class="pulse-dot"></span>
+          <span data-i18n="status.pill">Disponível para novos desafios</span>
+        </span>
+      </div>
+
+      <nav class="nav-actions">
+        <a href="#projetos" class="nav-link" data-i18n="nav.projects">Projetos</a>
+        <a href="#contacto" class="nav-link" data-i18n="nav.contact">Contacto</a>
+        <button id="open-cmd" class="cmd-trigger" type="button">
+          <span data-i18n="cmd.btn">Atalhos</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+        <button id="lang-toggle" class="lang-btn" type="button">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero + Topologia Reativa -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span>●</span>
+          <div data-i18n="hero.eyebrow">Engenharia de Sistemas, ITSM & Web</div>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="hero.title1">Pedro Silva.</span><br>
+          <span class="muted" data-i18n="hero.title2">Sistemas estáveis, interfaces limpas.</span>
+        </h1>
+
+        <p class="hero-desc" data-i18n="hero.desc">
+          Foco-me em <strong>gestão de serviços de TI (ITSM)</strong>, <strong>infraestrutura em Docker</strong> preparada para picos de carga e <strong>desenvolvimento web</strong>. Gosto de montar plataformas que aguentam o dia a dia real — sem descurar a experiência de quem as usa.
+        </p>
+
+        <div class="cta-row">
+          <a href="#projetos" class="btn btn-primary magnetic" data-i18n="hero.cta1">Ver Projetos ↓</a>
+          <a href="https://github.com/PSilva001" target="_blank" rel="noopener" class="btn btn-ghost magnetic">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/pedromosilva01/" target="_blank" rel="noopener" class="btn btn-ghost magnetic">LinkedIn ↗</a>
+        </div>
+
+        <div class="hero-hint">
+          <span class="kbd">Ctrl K</span>
+          <span data-i18n="hero.hint">para navegar depressa, copiar o e-mail ou mudar de idioma</span>
+        </div>
+      </div>
+
+      <!-- Painel Interativo de Topologia -->
+      <div class="console-panel">
+        <div class="console-header">
+          <div class="console-dots"><span></span><span></span><span></span></div>
+          <span data-i18n="topo.title">Arquitetura de Referência</span>
+          <span style="color: var(--emerald);">Online</span>
+        </div>
+
+        <div class="topology-stage">
+          <svg class="topology-svg" viewBox="0 0 460 250" role="img" aria-label="Diagrama interativo de arquitetura">
+            <!-- Linhas de ligação com ligações mapeadas -->
+            <path class="wire" d="M 95 75 H 165" />
+            <path class="wire-flow" data-connects="nginx php" d="M 95 75 H 165" />
+
+            <path class="wire" d="M 275 62 C 305 62, 305 42, 335 42" />
+            <path class="wire-flow" data-connects="php postgres" d="M 275 62 C 305 62, 305 42, 335 42" />
+
+            <path class="wire" d="M 275 88 C 305 88, 305 112, 335 112" />
+            <path class="wire-flow" data-connects="php redis" d="M 275 88 C 305 88, 305 112, 335 112" />
+
+            <path class="wire" d="M 95 190 H 165" />
+            <path class="wire-flow amber" data-connects="itsm plugin" d="M 95 190 H 165" />
+
+            <path class="wire" d="M 275 190 H 335" />
+            <path class="wire-flow amber" data-connects="plugin mariadb" d="M 275 190 H 335" />
+
+            <!-- Linha 1: Web & Alta Concorrência -->
+            <g class="topo-node active" data-node="nginx">
+              <rect x="10" y="50" width="85" height="50" />
+              <text x="22" y="72" class="topo-title">Nginx</text>
+              <text x="22" y="88" class="topo-sub">Reverse Proxy</text>
+            </g>
+
+            <g class="topo-node" data-node="php">
+              <rect x="165" y="50" width="110" height="50" />
+              <text x="177" y="72" class="topo-title">PHP-FPM</text>
+              <text x="177" y="88" class="topo-sub">Workers & OPcache</text>
+            </g>
+
+            <g class="topo-node" data-node="postgres">
+              <rect x="335" y="18" width="115" height="48" />
+              <text x="347" y="39" class="topo-title">PostgreSQL</text>
+              <text x="347" y="54" class="topo-sub">Alta concorrência</text>
+            </g>
+
+            <g class="topo-node" data-node="redis">
+              <rect x="335" y="88" width="115" height="48" />
+              <text x="347" y="109" class="topo-title">Redis ×2</text>
+              <text x="347" y="124" class="topo-sub">Sessões & Cache</text>
+            </g>
+
+            <!-- Linha 2: ITSM & Automação -->
+            <g class="topo-node amber" data-node="itsm">
+              <rect x="10" y="165" width="85" height="50" />
+              <text x="22" y="187" class="topo-title">ITSM</text>
+              <text x="22" y="203" class="topo-sub">Service Desk</text>
+            </g>
+
+            <g class="topo-node amber" data-node="plugin">
+              <rect x="165" y="165" width="110" height="50" />
+              <text x="177" y="187" class="topo-title">Extensões</text>
+              <text x="177" y="203" class="topo-sub">Auditoria & Hooks</text>
+            </g>
+
+            <g class="topo-node amber" data-node="mariadb">
+              <rect x="335" y="165" width="115" height="50" />
+              <text x="347" y="187" class="topo-title">MariaDB</text>
+              <text x="347" y="203" class="topo-sub">Backups & Tuning</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="console-inspector">
+          <div class="inspector-left" id="insp-wrap">
+            <span class="inspector-tag" id="insp-tag">Nginx</span>
+            <span id="insp-text">Entrega de ficheiros via X-Accel-Redirect e isolamento de rede.</span>
+          </div>
+          <span class="inspector-metric" id="insp-metric">Camada Web</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid de Projetos -->
+  <section id="projetos" class="services-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" data-i18n="svc.kicker">Projetos Públicos</span>
+          <h2 class="section-title" data-i18n="svc.title">O que tenho construído</h2>
+        </div>
+        <span class="section-sub" data-i18n="svc.sub">Código aberto, testado e pronto a correr</span>
+      </div>
+
+      <div class="bento-grid">
+
+        <!-- Projeto 1: Moodle 4.5 LTS -->
+        <article class="bento-card span-12 reveal-card">
+          <div>
+            <div class="card-top">
+              <span class="project-category" data-i18n="p1.cat">Infraestrutura · LMS de Alta Concorrência</span>
+              <span class="svc-status"><span class="pulse-dot"></span> GPLv3+</span>
+            </div>
+
+            <h3 class="card-title">Moodle 4.5 LTS Production Stack</h3>
+            <p class="card-desc" data-i18n="p1.desc">
+              Stack Docker Compose construída de raiz para aguentar picos de exames simultâneos em instituições com milhares de utilizadores. Inclui PostgreSQL 16 afinado, duas instâncias Redis separadas (sessões e cache MUC), Nginx com X-Accel-Redirect, cron dedicado com supercronic e scripts em Bash para validação e backups a quente.
+            </p>
+
+            <div class="tag-list">
+              <span class="tag">Docker Compose</span>
+              <span class="tag">PostgreSQL 16</span>
+              <span class="tag">Redis 7.4</span>
+              <span class="tag">Nginx + PHP-FPM</span>
+              <span class="tag">Supercronic</span>
+              <span class="tag">Bash</span>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <span class="repo-path mono">PSilva001/moodle-production-stack</span>
+            <a href="https://github.com/PSilva001/moodle-production-stack" target="_blank" rel="noopener" class="card-link" data-i18n="btn.repo">
+              Ver no GitHub ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Projeto 2: GLPI 11 Stack -->
+        <article class="bento-card amber-glow span-6 reveal-card">
+          <div>
+            <div class="card-top">
+              <span class="project-category" data-i18n="p2.cat">ITSM · Infraestrutura</span>
+              <span class="svc-status amber">GLPI 11</span>
+            </div>
+            <h3 class="card-title">GLPI 11 Production Stack</h3>
+            <p class="card-desc" data-i18n="p2.desc">
+              Stack Docker Compose pronta para produção de GLPI 11 com MariaDB 11.4 afinada, cache Redis dedicada, limites PHP ajustados, configuração automática de fuso horário e rotina de backups.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Docker</span>
+              <span class="tag">MariaDB 11.4</span>
+              <span class="tag">Redis</span>
+              <span class="tag">Shell</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="repo-path mono">PSilva001/glpi11-production-stack</span>
+            <a href="https://github.com/PSilva001/glpi11-production-stack" target="_blank" rel="noopener" class="card-link" data-i18n="btn.repo">
+              Ver no GitHub ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Projeto 3: TicketViewTracker -->
+        <article class="bento-card amber-glow span-6 reveal-card">
+          <div>
+            <div class="card-top">
+              <span class="project-category" data-i18n="p3.cat">ITSM · Extensão PHP</span>
+              <span class="svc-status amber">Plugin GLPI 11</span>
+            </div>
+            <h3 class="card-title">TicketViewTracker</h3>
+            <p class="card-desc" data-i18n="p3.desc">
+              Plugin leve em PHP para GLPI 11 que regista quem abriu cada ticket, quando e quantas vezes — com debounce integrado para evitar escritas desnecessárias na base de dados.
+            </p>
+            <div class="tag-list">
+              <span class="tag">PHP</span>
+              <span class="tag">GLPI 11</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Auditoria</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span class="repo-path mono">PSilva001/ticketviewtracker</span>
+            <a href="https://github.com/PSilva001/ticketviewtracker" target="_blank" rel="noopener" class="card-link" data-i18n="btn.repo">
+              Ver no GitHub ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto Direto -->
+  <section id="contacto" class="contact-section">
+    <div class="container">
+      <div class="bento-card contact-card reveal-card">
+        <div>
+          <h2 data-i18n="contact.title">Vamos falar?</h2>
+          <p data-i18n="contact.desc">Se quiseres trocar ideias sobre infraestrutura, ITSM ou algum destes projetos, envia mensagem.</p>
+        </div>
+        <div class="cta-row" style="margin-bottom: 0;">
+          <button id="copy-email-btn" class="btn btn-primary magnetic" type="button" data-i18n="contact.copy">Copiar E-mail</button>
+          <a href="https://www.linkedin.com/in/pedromosilva01/" target="_blank" rel="noopener" class="btn btn-ghost magnetic">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Pedro Silva</span>
+      <span data-i18n="footer.note">Feito em HTML, CSS e JavaScript puro.</span>
+    </div>
+  </footer>
+
+  <!-- Command Palette (Ctrl + K) -->
+  <div id="cmd-overlay" class="cmd-overlay" role="dialog" aria-modal="true" aria-label="Atalhos rápidos">
+    <div class="cmd-modal">
+      <div class="cmd-input-wrap">
+        <span class="mono" style="color: var(--emerald);">></span>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Pesquisar projeto ou ação..." autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <ul id="cmd-list" class="cmd-list"></ul>
+      <div class="cmd-footer">
+        <span>↑↓ navegar · Enter abrir</span>
+        <span class="mono">psilva001.github.io</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
