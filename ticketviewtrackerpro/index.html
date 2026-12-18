@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket View Tracker Pro — GLPI 11 Audit &amp; SIEM Plugin</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { text-align: center; padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 2.2rem; margin-bottom: 0.75rem; }
+    .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 680px; margin: 0 auto 1.5rem; }
+    .price-box {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 2.5rem 0;
+      text-align: center;
+    }
+    .price { font-size: 2.6rem; font-weight: 700; margin: 0.5rem 0; }
+    .price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .btn {
+      display: inline-block;
+      margin-top: 1.25rem;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--accent-dark); color: #fff; }
+    h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--accent); }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 2rem;
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th { background: #0b1220; color: var(--text); }
+    .ok { color: var(--ok); font-weight: 600; }
+    .muted { color: var(--muted); }
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    footer a { color: var(--accent); text-decoration: none; margin: 0 0.6rem; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">GLPI 11.x &bull; PHP 8.2+ &bull; GPLv3+ &bull; Zero Telemetry</div>
+      <h1>Ticket View Tracker Pro</h1>
+      <p class="subtitle">
+        Defensible, tamper-resistant ticket view auditing and SIEM forwarding for GLPI 11. Built for teams supporting ISO/IEC 27001:2022 A.8.15 and NIS2 logging controls.
+      </p>
+    </header>
+
+    <section class="price-box">
+      <div style="color: var(--accent); font-weight: 600;">Annual Pro License</div>
+      <div class="price">&euro;299 <span>/ year (excl. VAT)</span></div>
+      <p class="muted">Valid for <strong>1 production + 1 staging</strong> GLPI instance. Includes 12 months of updates, email support, and offline Ed25519 license key.</p>
+      <a class="btn" href="mailto:pedrosilva01.oficial@gmail.com?subject=Ticket%20View%20Tracker%20Pro%20License">Purchase / Request Checkout</a>
+      <p class="muted" style="font-size: 0.85rem; margin-top: 0.75rem;">
+        Secure billing &amp; VAT invoicing handled by <strong>Paddle.com</strong> as Merchant of Record.
+      </p>
+    </section>
+
+    <section>
+      <h2>Why Ticket View Tracker Pro?</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Impersonation-Aware Logging</h3>
+          <p>Records both the effective user and the impersonating operator, with IP and timestamp per view.</p>
+        </div>
+        <div class="card">
+          <h3>SIEM Forwarding</h3>
+          <p>Exports events with independent cursors and per-event UTC timestamps via NDJSON or Syslog (RFC 5424).</p>
+        </div>
+        <div class="card">
+          <h3>Safe Streaming CSV</h3>
+          <p>Full, untruncated audit exports with formula-injection protection and strict profile permissions.</p>
+        </div>
+        <div class="card">
+          <h3>Offline Ed25519 Licensing</h3>
+          <p>No phone-home calls, no external telemetry, and a 30-day renewal grace period for continuity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Free vs. Pro</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Free</th>
+            <th>Pro</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Basic ticket view logging</td>
+            <td class="ok">Included</td>
+            <td class="ok">Included</td>
+          </tr>
+          <tr>
+            <td>Impersonation audit tracking</td>
+            <td class="muted">&mdash;</td>
+            <td class="ok">Included</td>
+          </tr>
+          <tr>
+            <td>Global Audit Report &amp; IP/User filters</td>
+            <td class="muted">&mdash;</td>
+            <td class="ok">Included</td>
+          </tr>
+          <tr>
+            <td>Streaming CSV export (formula-safe)</td>
+            <td class="muted">&mdash;</td>
+            <td class="ok">Included</td>
+          </tr>
+          <tr>
+            <td>SIEM forwarding (NDJSON / Syslog RFC 5424)</td>
+            <td class="muted">&mdash;</td>
+            <td class="ok">Included</td>
+          </tr>
+          <tr>
+            <td>Retention guard against premature deletion</td>
+            <td class="muted">&mdash;</td>
+            <td class="ok">Included</td>
+          </tr>
+          <tr>
+            <td>Offline Ed25519 license (zero telemetry)</td>
+            <td class="muted">&mdash;</td>
+            <td class="ok">Included (30-day grace)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Pedro Miguel Oliveira Silva &mdash; Support: <a href="mailto:pedrosilva01.oficial@gmail.com">pedrosilva01.oficial@gmail.com</a></p>
+      <p style="margin-top: 0.6rem;">
+        <a href="terms.html">Terms &amp; Refund Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://psilva001.github.io/">Back to Portfolio</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
