@@ -206,7 +206,7 @@
       <tbody>
         <tr>
           <td><strong>Network Isolation</strong></td>
-          <td>No phone-home, no update checks, no license server. Outbound traffic occurs only if the administrator explicitly enables SIEM forwarding (HTTP/S NDJSON or Syslog).</td>
+          <td>No phone-home, no update checks, no license server. Outbound traffic occurs only if the administrator explicitly enables SIEM forwarding (Local NDJSON file or Syslog (RFC 5424 TCP/TLS)).</td>
         </tr>
         <tr>
           <td><strong>License Verification</strong></td>
@@ -231,14 +231,20 @@
       <div>
         <h2>3. Recorded Event Fields (SIEM)</h2>
         <pre>{
-  "timestamp": "2026-12-20T10:14:22Z",
-  "event": "ticket.view",
-  "ticket_id": 4821,
-  "entity_id": 3,
-  "actor_id": 42,
-  "impersonated_by": null,
-  "client_ip": "10.20.4.18",
-  "source": "web_ui"
+  "event_id": 4812,
+  "event_type": "glpi.item.view",
+  "itemtype": "Ticket",
+  "items_id": 1042,
+  "entities_id": 3,
+  "entity_name": "Root Entity > HR",
+  "users_id": 14,
+  "username": "j.silva",
+  "impersonator_users_id": 2,
+  "impersonator_username": "admin.ops",
+  "event_time": "2026-12-18T14:22:09Z",
+  "forwarded_at": "2026-12-18T14:23:01Z",
+  "ip": "10.20.4.18",
+  "user_agent": "Mozilla/5.0"
 }</pre>
       </div>
       <div>

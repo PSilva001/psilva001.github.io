@@ -143,6 +143,7 @@
         <span>&bull;</span>
         <a href="#limitations">Scope &amp; Limitations</a>
         <a href="brief.html">Security &amp; Compliance Brief (PDF)</a>
+        <a href="siem.html">SIEM &amp; Proxy Guide</a>
       </div>
     </header>
 
@@ -183,7 +184,7 @@
     
     <section id="sample-output">
       <h2>Sample SIEM Output (NDJSON)</h2>
-      <pre>{"event":"ticket_view","timestamp_utc":"2026-12-18T14:22:09Z","ticket_id":4812,"user_id":14,"username":"j.silva","impersonated_by":2,"impersonator_username":"admin.ops","ip":"10.20.4.18","glpi_instance":"glpi-prod-01"}</pre>
+      <pre>{"event_id":4812,"event_type":"glpi.item.view","itemtype":"Ticket","items_id":1042,"entities_id":3,"entity_name":"Root Entity > HR","users_id":14,"username":"j.silva","impersonator_users_id":2,"impersonator_username":"admin.ops","event_time":"2026-12-18T14:22:09Z","forwarded_at":"2026-12-18T14:23:01Z","ip":"10.20.4.18","user_agent":"Mozilla/5.0"}</pre>
     </section>
     <section id="screenshots">
       <h2>Interface Preview</h2>
@@ -287,6 +288,7 @@
       <p>&copy; 2026 Pedro Miguel Oliveira Silva &mdash; Support &amp; Security: <a href="mailto:pedrosilva01.oficial@gmail.com">pedrosilva01.oficial@gmail.com</a></p>
       <p style="margin-top: 0.6rem;">
         <a href="brief.html">Security Brief</a>
+        <a href="siem.html">SIEM Guide</a>
         <a href="terms.html">Terms &amp; Refund Policy</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="https://psilva001.github.io/">Back to Portfolio</a>

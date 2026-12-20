@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIEM &amp; Reverse Proxy Integration Guide — Ticket View Tracker Pro (v1.0.1)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: #111;
+      background: #fff;
+      margin: 0;
+      padding: 28px 20px 56px;
+      line-height: 1.48;
+      font-size: 13px;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e5e5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .toolbar a { color: #111; text-decoration: none; margin-right: 16px; }
+    .toolbar a:hover { text-decoration: underline; }
+    .toolbar button {
+      background: #111;
+      color: #fff;
+      border: 1px solid #111;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .toolbar button:hover { background: #333; }
+    .doc { max-width: 820px; margin: 0 auto; }
+    .doc-header { border-bottom: 2px solid #111; padding-bottom: 12px; margin-bottom: 16px; }
+    .doc-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #555;
+      margin-bottom: 4px;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+    h2 {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #111;
+      border-bottom: 1px solid #111;
+      padding-bottom: 3px;
+      margin: 22px 0 8px;
+    }
+    h3 { font-size: 13px; margin: 14px 0 6px; font-weight: 600; }
+    p { margin: 0 0 8px; }
+    table.spec { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0 12px; }
+    table.spec th, table.spec td { border: 1px solid #d4d4d4; padding: 6px 8px; text-align: left; vertical-align: top; }
+    table.spec th { background: #f5f5f5; font-weight: 600; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    code { font-size: 11.5px; background: #f5f5f5; padding: 1px 4px; }
+    pre {
+      background: #f8f8f8;
+      border: 1px solid #d4d4d4;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      overflow-x: auto;
+      margin: 6px 0 12px;
+      line-height: 1.42;
+    }
+    .note {
+      border-left: 3px solid #111;
+      background: #f8f8f8;
+      padding: 8px 12px;
+      font-size: 12px;
+      margin: 10px 0;
+    }
+    .doc-footer {
+      margin-top: 28px;
+      padding-top: 8px;
+      border-top: 1px solid #111;
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      color: #555;
+    }
+    @media print {
+      body { padding: 0; font-size: 11px; }
+      .toolbar { display: none; }
+      .doc { max-width: 100%; }
+      @page { size: A4; margin: 14mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <a href="./index.html">&larr; Product Page</a>
+      <a href="./brief.html">Security Brief</a>
+    </div>
+    <button onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <main class="doc">
+    <header class="doc-header">
+      <div class="doc-kicker">Technical Integration Guide &middot; TVTP-INT-2026-01</div>
+      <h1>SIEM Forwarding &amp; Reverse Proxy Configuration</h1>
+    </header>
+
+    <p>
+      <strong>Ticket View Tracker Pro (v1.0.1)</strong> supports two native forwarding channels: a <strong>local NDJSON file</strong> (for log shippers such as Wazuh Agent or Filebeat) and <strong>Syslog RFC 5424 over TCP/TLS</strong> (with peer certificate verification and optional custom CA PEM).
+    </p>
+
+    <div class="note">
+      <strong>Tamper-Resistance Note:</strong> Storing NDJSON locally keeps evidence on the GLPI host. To move access evidence outside the GLPI administrator's reach, forward events via <strong>Syslog RFC 5424 over TLS</strong> (or an independent log-shipping agent) to a SIEM controlled by a separate security team.
+    </div>
+
+    <h2>1. Event Schema (NDJSON)</h2>
+    <p>Each recorded Web UI view emits one newline-delimited JSON object (UTC timestamps):</p>
+    <pre>{"event_id":4812,"event_type":"glpi.item.view","itemtype":"Ticket","items_id":1042,"entities_id":3,"entity_name":"Root Entity > HR","users_id":14,"username":"j.silva","impersonator_users_id":2,"impersonator_username":"admin.ops","event_time":"2026-12-18T14:22:09Z","forwarded_at":"2026-12-18T14:23:01Z","ip":"10.20.4.18","user_agent":"Mozilla/5.0"}</pre>
+
+    <table class="spec">
+      <thead>
+        <tr>
+          <th style="width:26%;">Field</th>
+          <th style="width:14%;">Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>event_id</code></td><td>integer</td><td>Monotonic append-only audit row ID (used as forwarding cursor).</td></tr>
+        <tr><td><code>event_type</code></td><td>string</td><td>Static event identifier: <code>glpi.item.view</code>.</td></tr>
+        <tr><td><code>itemtype</code> / <code>items_id</code></td><td>string / int</td><td>GLPI item type (e.g., <code>Ticket</code>) and numeric ID.</td></tr>
+        <tr><td><code>entities_id</code> / <code>entity_name</code></td><td>int / string</td><td>GLPI entity ID and full entity path.</td></tr>
+        <tr><td><code>users_id</code> / <code>username</code></td><td>int / string</td><td>Effective GLPI user session viewing the item.</td></tr>
+        <tr><td><code>impersonator_users_id</code> / <code>impersonator_username</code></td><td>int|null / str|null</td><td>Real actor ID and login when GLPI impersonation is active; <code>null</code> otherwise.</td></tr>
+        <tr><td><code>event_time</code> / <code>forwarded_at</code></td><td>string</td><td>ISO-8601 UTC timestamps for the view event and forwarding batch.</td></tr>
+        <tr><td><code>ip</code> / <code>user_agent</code></td><td>str|null</td><td>Resolved client IP (honoring trusted proxies) and HTTP User-Agent.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Wazuh Integration</h2>
+    <h3>A. Agent Collection (Local NDJSON File)</h3>
+    <p>Add a JSON <code>localfile</code> block to <code>/var/ossec/etc/ossec.conf</code> on the GLPI host:</p>
+    <pre>&lt;localfile&gt;
+  &lt;log_format&gt;json&lt;/log_format&gt;
+  &lt;location&gt;/var/log/glpi/ticketviewtracker.ndjson&lt;/location&gt;
+&lt;/localfile&gt;</pre>
+
+    <h3>B. Detection Rules (<code>/var/ossec/etc/rules/local_rules.xml</code>)</h3>
+    <p>Wazuh decodes valid JSON natively without a custom decoder. Use these rules to index normal views (level 3) and escalate impersonated access (level 7):</p>
+    <pre>&lt;group name="glpi,ticket_view_tracker,"&gt;
+
+  &lt;rule id="100610" level="3"&gt;
+    &lt;decoded_as&gt;json&lt;/decoded_as&gt;
+    &lt;field name="event_type"&gt;^glpi\.item\.view$&lt;/field&gt;
+    &lt;description&gt;GLPI: User $(username) viewed $(itemtype) #$(items_id) in $(entity_name)&lt;/description&gt;
+    &lt;mitre&gt;
+      &lt;id&gt;T1530&lt;/id&gt;
+    &lt;/mitre&gt;
+  &lt;/rule&gt;
+
+  &lt;rule id="100611" level="7"&gt;
+    &lt;if_sid&gt;100610&lt;/if_sid&gt;
+    &lt;field name="impersonator_users_id"&gt;^\d+$&lt;/field&gt;
+    &lt;description&gt;GLPI: Impersonated view - $(impersonator_username) as $(username) on $(itemtype) #$(items_id)&lt;/description&gt;
+  &lt;/rule&gt;
+
+&lt;/group&gt;</pre>
+
+    <h2>3. Graylog &amp; Elastic (Filebeat)</h2>
+    <h3>Graylog (Syslog RFC 5424 TCP/TLS)</h3>
+    <p>Configure a <strong>Syslog TCP (TLS enabled)</strong> input on port <code>6514</code> and attach a Pipeline Rule using <code>parse_json(to_string($message.message))</code> to extract all keys. Alert on <code>event_type:"glpi.item.view" AND _exists_:impersonator_users_id</code>.</p>
+
+    <h3>Elastic (Filebeat)</h3>
+    <pre>filebeat.inputs:
+  - type: filestream
+    id: glpi-ticketviewtracker
+    paths:
+      - /var/log/glpi/ticketviewtracker.ndjson
+    parsers:
+      - ndjson:
+          keys_under_root: true
+          add_error_key: true</pre>
+
+    <h2>4. Reverse Proxy &amp; Trusted IP Hardening</h2>
+    <div class="note">
+      <strong>Security Requirement:</strong> Never trust <code>X-Forwarded-For</code> unconditionally. Configure the exact IP/CIDR of your reverse proxy inside <strong>Ticket View Tracker Pro &rarr; Settings &rarr; Trusted Proxies</strong>.
+    </div>
+
+    <h3>Nginx</h3>
+    <pre>location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+}</pre>
+
+    <h3>Apache (<code>mod_proxy</code>)</h3>
+    <pre>ProxyPreserveHost On
+RequestHeader set X-Forwarded-Proto "https"
+ProxyPass / http://127.0.0.1:8080/
+ProxyPassReverse / http://127.0.0.1:8080/</pre>
+
+    <footer class="doc-footer">
+      <span>https://psilva001.github.io/ticketviewtrackerpro/</span>
+      <span>TVTP-INT-2026-01 &middot; Rev 1.0.1</span>
+    </footer>
+  </main>
+</body>
+</html>
