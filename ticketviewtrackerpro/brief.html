@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security & Compliance Brief — Ticket View Tracker Pro (GLPI 11)</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --bg-soft: #f8fafc;
+      --accent: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.45;
+      font-size: 13.5px;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .toolbar a, .toolbar button {
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-back { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-print { background: var(--accent); color: #fff; border: none; }
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 36px 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    header h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .meta { text-align: right; font-size: 12px; color: var(--muted); white-space: nowrap; }
+    h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin: 18px 0 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    ul { margin: 6px 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 6px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--bg-soft); font-weight: 600; }
+    .callout {
+      background: var(--bg-soft);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11.5px; }
+      .toolbar { display: none; }
+      .page { box-shadow: none; padding: 0; max-width: 100%; border-radius: 0; }
+      @page { size: A4; margin: 14mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn-back" href="./index.html">&larr; Back to Product Page</a>
+    <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="page">
+    <header>
+      <div>
+        <h1>Ticket View Tracker Pro — Security &amp; Compliance Brief</h1>
+        <p>Read-Access Audit Trail &amp; SIEM Forwarding for Self-Hosted GLPI 11</p>
+      </div>
+      <div class="meta">
+        <strong>Version:</strong> 1.0.1<br>
+        <strong>Target:</strong> GLPI 11.0.x (PHP 8.2+)
+      </div>
+    </header>
+
+    <p style="margin-top:0;">
+      <strong>Executive Summary:</strong> GLPI natively logs ticket modifications, but does not record which users <em>opened or read</em> a ticket. For organizations handling sensitive queues (HR, Finance, Legal, CSIRT/Security Incidents), Ticket View Tracker Pro adds a lightweight, append-only Web UI read-access audit trail with direct SIEM forwarding — with zero external telemetry and 100% offline license verification.
+    </p>
+
+    <div class="grid">
+      <section>
+        <h2>1. Security &amp; Privacy Architecture</h2>
+        <ul>
+          <li><strong>Zero Telemetry / Air-Gap Ready:</strong> Makes no outbound calls to vendor servers. Suitable for isolated or classified networks.</li>
+          <li><strong>Offline Cryptographic Verification:</strong> Subscription keys are verified locally using PHP <code>sodium</code> (Ed25519).</li>
+          <li><strong>Append-Only Audit Table:</strong> Dedicated database table with configurable debounce and cursor-guarded automated retention cleanup.</li>
+          <li><strong>Real Actor Attribution:</strong> Logs both the effective user and the real actor during impersonation sessions, plus trusted reverse-proxy IP resolution.</li>
+          <li><strong>Memory-Safe Exports:</strong> Global audit reports export via streaming CSV to prevent PHP memory exhaustion on large datasets.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Technical Scope &amp; Limitations</h2>
+        <ul>
+          <li><strong>Supported Platform:</strong> Self-hosted <strong>GLPI 11.0.x</strong> on PHP 8.2+ with the native <code>sodium</code> extension enabled. (GLPI 12 is not yet certified.)</li>
+          <li><strong>SIEM Integration:</strong> Native NDJSON over HTTP/S and Syslog forwarding with UTC timestamps (compatible with Wazuh, Splunk, Graylog, Elastic).</li>
+          <li><strong>Current Coverage (v1.0.1):</strong> Audits <strong>Web UI ticket views</strong> only.</li>
+          <li><strong>Out of Scope in v1.0.1:</strong> REST API reads, global search result previews, and direct attachment downloads are not tracked in this release.</li>
+        </ul>
+      </section>
+    </div>
+
+    <h2>3. Control Alignment (Optional High-Value Control)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">Framework</th>
+          <th style="width:28%;">Relevant Area</th>
+          <th>How Ticket View Tracker Pro Supports Your Controls</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ISO/IEC 27001:2022</strong></td>
+          <td>A.8.15 (Logging) &amp; A.8.16 (Monitoring)</td>
+          <td>Extends ITSM event logging to read-access on sensitive ticket queues and forwards events to central SIEM correlation.</td>
+        </tr>
+        <tr>
+          <td><strong>NIS2 Directive</strong></td>
+          <td>Art. 21 (Risk Management &amp; Incident Handling)</td>
+          <td>Provides verifiable internal access accountability for CSIRT and security incident tickets without introducing cloud dependencies.</td>
+        </tr>
+        <tr>
+          <td><strong>GDPR</strong></td>
+          <td>Art. 5(1)(f) &amp; Art. 32 (Integrity &amp; Confidentiality)</td>
+          <td>Supports proportional technical measures to audit internal staff access to personal data in HR, legal, or customer support tickets.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Commercial &amp; Licensing Model (GPLv3+):</strong> Source code is distributed under <strong>GPLv3+</strong>. The annual Pro subscription (€299/year — introductory launch pricing) provides a signed offline subscription key, access to Pro releases and compatibility updates for GLPI 11.0.x, and scoped email support (installation and bug fixes; custom SIEM engineering excluded). A free 14-day evaluation key is available for staging validation.
+    </div>
+
+    <footer>
+      <span>Product &amp; Evaluation: https://psilva001.github.io/ticketviewtrackerpro/</span>
+      <span>Legal: Terms &amp; Privacy available on product page</span>
+    </footer>
+  </main>
+</body>
+</html>
